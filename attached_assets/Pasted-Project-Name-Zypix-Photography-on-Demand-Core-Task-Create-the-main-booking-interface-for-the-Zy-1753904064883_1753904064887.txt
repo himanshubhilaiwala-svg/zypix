@@ -1,0 +1,80 @@
+Project Name: Zypix - Photography on Demand
+Core Task: Create the main booking interface for the Zypix web app. The user should be presented with a clear, three-option booking process.
+Detailed Instructions:
+1. Initial View (Booking Section):
+Jab user "Book a Photographer" button par click kare, toh usse ek section dikhe jiska title ho "Aapko kis tarah ki photography service chahiye?" (What kind of photography service do you need?).
+Is title ke neeche, teen bade, clickable card/button-style options dikhao:
+Instant
+Personal
+Business
+2. Form Logic:
+Jab user in teen options mein se kisi ek par click kare, to woh option highlight ho jaye aur uske neeche usse related form smoothly appear ho. Baaki do forms hidden rahenge.
+3. Form Fields Breakdown:
+Option 1: Instant Booking Form
+(Yeh un users ke liye hai jinhe jaldi (aaj ya kal mein) photographer chahiye, jaise Uber book karte hain).
+Form Title: Instant Booking
+Fields:
+Aapko kya shoot karna hai? (What do you want to shoot?)
+Type: Dropdown Menu
+Options: Portrait, Product Shot, Real Estate, Quick Event
+Location:
+Type: Text Input (Address with Google Maps autocomplete suggestion)
+Kitni der ke liye? (For how long?)
+Type: Slider ya pre-defined options
+Options: 1 Ghanta (1 Hour), 2 Ghante (2 Hours), 4 Ghante (4 Hours)
+Kab? (When?)
+Type: Date & Time Picker (lekin sirf aaj aur aane waale 2 dinon ke liye enabled ho)
+Aapka Naam (Your Name):
+Type: Text Input
+Phone Number:
+Type: Number Input
+Submit Button: "Find a Photographer Now"
+Option 2: Personal Booking Form
+(Yeh personal events jaise birthday, pre-wedding, ya family functions ke liye hai jinki planning pehle se hoti hai).
+Form Title: Plan a Personal Shoot
+Fields:
+Event ka Prakar (Type of Event):
+Type: Dropdown Menu
+Options: Pre-Wedding, Birthday Party, Family Function, Maternity Shoot, Personal Portfolio
+Event ki Tareekh aur Samay (Event Date & Time):
+Type: Full Calendar Date & Time Picker
+Location:
+Type: Text Input (Address)
+Anumanit Mehmaan (Approximate Guests):
+Type: Number Input
+Aapki Zaroorat (Specific Requirements):
+Type: Text Area (Multi-line text box for details like "candid shots chahiye", "traditional photography", etc.)
+Aapka Naam (Your Name):
+Type: Text Input
+Email Address:
+Type: Email Input
+Phone Number:
+Type: Number Input
+Submit Button: "Request a Quote"
+Option 3: Business Booking Form
+(Yeh companies aur businesses ke liye hai jo corporate events, product photography, ya commercial shoots karwana chahte hain).
+Form Title: Book for Your Business
+Fields:
+Service ka Prakar (Type of Service):
+Type: Dropdown Menu
+Options: Corporate Headshots, Product Photography, E-commerce Shoot, Office/Interior Shoot, Company Event
+Company ka Naam (Company Name):
+Type: Text Input
+Project ki Jaankari (Project Brief):
+Type: Text Area (Bada text box jahan user project, brand guidelines, aur expectations ke baare mein likh sake)
+Shoot ki Location(s):
+Type: Text Input
+Anumanit Budget (Estimated Budget) - Optional:
+Type: Dropdown Menu
+Options: Below ₹10,000, ₹10,000 - ₹25,000, ₹25,000 - ₹50,000, ₹50,000+
+Contact Person ka Naam:
+Type: Text Input
+Official Email:
+Type: Email Input
+Phone Number:
+Type: Number Input
+Submit Button: "Get a Business Proposal"
+UI/UX Guidelines:
+Design ko clean, modern aur trustworthy rakho. Zypix brand ke colors (agar koi hain) use karo.
+Forms easy to fill hone chahiye, mobile-friendly layout ke saath.
+Jab ek option (Instant/Personal/Business) se doosre par switch karein, to transition smooth hona chahiye.

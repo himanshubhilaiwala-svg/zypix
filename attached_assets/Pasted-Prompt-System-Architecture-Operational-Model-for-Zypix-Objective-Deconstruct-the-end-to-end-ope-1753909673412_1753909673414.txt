@@ -1,0 +1,68 @@
+Prompt: System Architecture & Operational Model for Zypix
+Objective: Deconstruct the end-to-end operational workflow for Zypix, a two-sided marketplace connecting customers with on-demand photographers. The analysis should be technical, drawing parallels to the operational models of platforms like Zomato and Uber.
+1. High-Level Concept: The "Zomato for Photographers" Analogy
+Zypix operates as a three-party ecosystem:
+The Demand Side (The Customer): An individual or business needing photography services. [Analogous to a user ordering food on Zomato].
+The Supply Side (The Photographer): A vetted, skilled photographer available for hire. [Analogous to the restaurant on Zomato].
+The Platform (Zypix): The technology that aggregates supply, facilitates discovery, handles transactions, and ensures quality. [Analogous to the Zomato app itself].
+The core function is to efficiently match demand with the most relevant supply in real-time or for scheduled jobs.
+2. Conceptual System Architecture
+The platform is architected around a service-oriented or microservices model:
+Frontend Clients:
+Customer Web/Mobile App: The primary interface for booking, managing jobs, and communication.
+Photographer Web/Mobile App: A dedicated portal for photographers to manage their profile, availability, accept jobs, and track earnings.
+Backend Services (The Core Engine):
+User & Profile Service: Manages authentication, authorization, and detailed profiles for both customers and photographers (skills, portfolio, equipment, ratings).
+Booking & Matching Service: The brain of the operation. It receives booking requests and runs the matching algorithm.
+Real-time Geolocation Service: Tracks active photographers for "Instant" bookings using geospatial indexing (e.g., using PostGIS or Elasticsearch).
+Payment & Escrow Service: Integrates with a payment gateway (e.g., Stripe, Razorpay) to handle pre-authorization, secure payments, and manage payouts after job completion.
+Review & Reputation Service: Calculates photographer ratings and customer trust scores. This data is a critical input for the matching algorithm.
+Notification Service: Manages multi-channel communication (push notifications, SMS, email) for job alerts, status updates, and reminders.
+Media Management Service: Handles the secure upload, storage (e.g., AWS S3), and delivery of photos (proofs and final high-res images).
+Admin Dashboard: A comprehensive back-office tool for the Zypix team to manage disputes, onboard photographers, and monitor platform health.
+3. The End-to-End Workflow: A Technical Breakdown
+Here's how a typical transaction flows through the system, from request to completion.
+Step 1: Service Request (Customer places an "Order")
+The customer selects a booking type: Instant, Personal, or Business.
+They fill out the form with specific parameters (location, time, duration, job type, special requirements).
+On submission, a "Booking Request" object is created in the database with a pending status. This object contains all the structured data from the form.
+Step 2: The Matching Algorithm (Zypix finds the "Restaurant")
+This is the most critical component. The Booking & Matching Service is triggered.
+For "Instant" Bookings (Uber-like Model):
+Geofencing: The system performs a geospatial query to find all photographers who are online, available, and within a predefined radius (e.g., 5-10 km) of the job location.
+Filtering & Ranking: The initial pool is then filtered and ranked based on a weighted score:
+Skill Match: (Request Skill Tags ∩ Photographer Skill Tags) - Does the photographer's specialization (e.g., portrait, event) match the request?
+Reputation Score: A high weight is given to their average star rating.
+Acceptance Rate: Photographers who consistently accept jobs are prioritized.
+Equipment Match (Optional): Does the job require specific gear (e.g., drone, wide-angle-lens) that the photographer has listed?
+Broadcast: The request is "pinged" via push notification to the top N (e.g., 3-5) ranked photographers simultaneously or sequentially (starting with the highest-ranked). The first one to accept gets the job. This minimizes customer wait time.
+For "Personal" & "Business" Bookings (Tender/Quote Model):
+Broader Search: The search is less about immediate proximity and more about an exact match of skills, portfolio quality, and availability on the specified future date.
+Request Broadcast: The request is sent to a larger pool of qualified photographers.
+Bidding/Quoting: Photographers receive the request and can submit a proposal/quote through their app.
+Customer Selection: The customer receives multiple quotes and can review the photographers' portfolios, ratings, and proposed costs before selecting one.
+Step 3: Job Confirmation & Payment Pre-authorization
+Once a photographer accepts (or is selected by the customer), the booking status changes to confirmed.
+The Payment Service pre-authorizes the customer's credit card for the estimated amount (or the full quoted amount). The funds are held in an escrow account. This builds trust for the photographer.
+Step 4: Service Execution & In-App Communication
+Both parties receive confirmation. The app can facilitate:
+In-app chat for coordination.
+Real-time location tracking of the photographer en route (for Instant bookings).
+A job timer/checklist to ensure all requirements are met.
+Step 5: Service Completion & Media Delivery
+The photographer marks the job as complete in their app.
+They upload the edited photos (or proofs) to a secure gallery via the Media Management Service, linked to the specific booking ID.
+The customer is notified that their photos are ready for review.
+Step 6: Payout, Rating, and Feedback Loop
+The customer reviews and approves the photos.
+Upon approval, the system triggers the Payment Service to:
+Capture the pre-authorized payment from the customer.
+Calculate Zypix's commission (e.g., 15-20% of the transaction value).
+Initiate the payout of the remaining amount to the photographer's linked bank account.
+Both the customer and photographer are prompted to rate each other. This feedback is fed directly back into the Review & Reputation Service, influencing future rankings for the photographer.
+4. Monetization & Business Logic
+Primary Model: Commission on every successfully completed transaction.
+Secondary Models:
+"Zypix Pro" Subscription: Photographers can pay a monthly fee for reduced commission rates, higher visibility in search results, or access to premium business leads.
+Featured Profiles: Photographers can pay to have their profiles featured in specific categories or locations.
+Surge Pricing: During periods of high demand (e.g., weekends, holidays), the matching algorithm can apply a multiplier to the base rate, similar to Uber.
